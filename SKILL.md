@@ -2,7 +2,7 @@
 name: parallel-ai-deep-research
 description: Run AI-powered deep research using Parallel AI Task API. Use when the user asks for deep research, comprehensive research, in-depth analysis, or investigation on any topic. Asks clarifying questions to build a precise prompt, gets user approval, executes research, and returns a formatted summary with clickable citation links directly in the chat.
 license: MIT
-compatibility: Requires PARALLEL_API_KEY env variable and curl. Works in Docker deployments out of the box. Python optional (only for PDF export).
+compatibility: Requires PARALLEL_API_KEY env variable and curl. Works in any deployment including Docker.
 metadata:
   {
     "openclaw": {
@@ -15,13 +15,11 @@ metadata:
 
 ## Overview
 
-Runs deep research via the Parallel AI Task API using only `curl` — no Python or special setup required. Works in any ZeroClaw or OpenClaw deployment, including Docker.
+Runs deep research via the Parallel AI Task API using `curl`. Works in any ZeroClaw or OpenClaw deployment, including Docker.
 
 **Primary output**: A structured message in chat with bold headings, bullet points, and clickable citation links. Both Telegram and most messaging platforms render `[title](url)` as real hyperlinks.
 
 **Secondary output**: Full report saved as a `.md` file in `~/Parallel Research/`.
-
-**Optional output**: PDF export — requires Python + WeasyPrint (native deployment only, see README).
 
 ## Trigger Conditions
 
@@ -192,7 +190,7 @@ _Processor: ultra | Time: X min | Run ID: `trun_xxx`_
 2–4 sentences.
 
 ---
-_Full report saved to file. Reply "full report" for details or "pdf" to export._
+_Full report saved to file. Reply "full report" for details._
 ```
 
 **Formatting rules:**
@@ -208,9 +206,6 @@ _Full report saved to file. Reply "full report" for details or "pdf" to export._
 
 **"full report" / "show everything":**
 → Read the `.md` file and send in multiple messages, split at natural section boundaries (~3000 chars each)
-
-**"pdf" / "export to PDF":**
-→ The `.md` file saved to `~/Parallel Research/` can be opened in any Markdown viewer (Obsidian, Typora, VS Code) or converted externally with any Markdown-to-PDF tool. Mention this to the user.
 
 **"sources" / "citations" / "references":**
 → Extract the `basis` array from the raw JSON and format:
@@ -261,6 +256,5 @@ Output:
 - **Async** — the API returns a `run_id` immediately; research runs in the background. Script polls every 30s.
 - **Cost** — `ultra` is the most expensive tier. Check pricing at parallel.ai/pricing.
 - **Prompt size** — keep prompts under 15,000 characters.
-- **Clickable links in Telegram** — `[title](url)` format renders as real hyperlinks. No PDF needed for most use cases.
+- **Clickable links in Telegram** — `[title](url)` format renders as real hyperlinks.
 - **Docker** — `run_research.sh` uses only `curl` and `sh`. Works in any container without changes.
-- **PDF** — not included in this skill. The saved `.md` file can be opened in Obsidian, Typora, VS Code, or converted with any external Markdown-to-PDF tool.

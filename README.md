@@ -13,7 +13,6 @@ Compatible with **ZeroClaw**, **OpenClaw**, and any AgentSkills-compatible agent
 5. Polls for results — research can take up to 45 min with `ultra`
 6. Sends a formatted summary with **clickable citation links** directly in chat
 7. Saves the full report as a `.md` file to `~/Parallel Research/`
-8. Optionally exports to PDF (requires Python — see below)
 
 ## Output options
 
@@ -22,7 +21,7 @@ Compatible with **ZeroClaw**, **OpenClaw**, and any AgentSkills-compatible agent
 | Formatted chat summary with clickable citation links | ✅ Yes | `PARALLEL_API_KEY` |
 | Full `.md` report saved to workspace | ✅ Yes | `PARALLEL_API_KEY` |
 
-**Why chat links work:** Telegram and most messaging platforms render `[text](url)` as real clickable hyperlinks. The agent formats all citations this way — no PDF needed for everyday use.
+**Why chat links work:** Telegram and most messaging platforms render `[text](url)` as real clickable hyperlinks. The agent formats all citations this way.
 
 ## Prerequisites
 
@@ -81,10 +80,6 @@ services:
 ```
 
 No changes to `allowed_commands` needed — `curl` is already there.
-
-## PDF export
-
-Not included in this skill. The full report is saved as a `.md` file — open it in Obsidian, Typora, VS Code, or convert with any Markdown-to-PDF tool of your choice.
 
 ## Skill structure
 

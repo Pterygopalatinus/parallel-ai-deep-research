@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# run_research.sh — Run a Deep Research task via Parallel AI Task API (curl only, no Python needed)
+# run_research.sh — Run a Deep Research task via Parallel AI Task API using curl
 #
 # Usage:
 #   run_research.sh <prompt_file> [processor] [output_dir]
@@ -12,7 +12,7 @@
 # Required env:
 #   PARALLEL_API_KEY   Your Parallel AI API key (from platform.parallel.ai)
 #
-# Output format: text (Markdown) — best for Telegram and optional PDF conversion
+# Output format: text (Markdown) — renders as formatted message in Telegram
 #
 # The script prints: RESULT_FILE: /path/to/saved/research.md
 
